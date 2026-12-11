@@ -1,6 +1,6 @@
 // @vitest-environment node
-// Traceability: no GAL work item yet. Scaffold smoke test for the Express
-// API layer; re-link to the GAL story once one is created.
+// Traceability: GAL-16 (Vite modernization scaffold) · FR-22 (API 404).
+// Moves to Playwright under GAL-20.
 import { describe, it, expect, beforeAll, afterAll } from 'vitest';
 import { createApp } from './app.js';
 

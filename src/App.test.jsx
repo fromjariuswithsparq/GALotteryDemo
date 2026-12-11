@@ -1,5 +1,5 @@
-// Traceability: no GAL work item yet. Scaffold smoke test for the Vite
-// modernization; re-link to the GAL story once one is created.
+// Traceability: GAL-16 (Vite modernization scaffold) · FR-21, FR-22.
+// Moves to Playwright under GAL-20.
 import { render, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router';
 import { describe, it, expect } from 'vitest';
