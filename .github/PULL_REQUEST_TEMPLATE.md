@@ -6,9 +6,9 @@ Please include a summary of the change and which issue is fixed.
 
 ## Story
 
-[#PIVOTAL_TRACKER_ID](https://www.pivotaltracker.com/story/show/PIVOTAL_TRACKER_ID)
+[GAL-XXX](https://sparqholdings.atlassian.net/browse/GAL-XXX)
 
-## Storybook link or Screenshot
+## Screenshot
 
 ## How Has This Been Tested?
 

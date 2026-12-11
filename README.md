@@ -1,31 +1,62 @@
-# React boilerplate Octobot
+# Lottery Demo (GALotteryDemo)
 
-Base template for ReactJs projects forked from [react-boilerplate](https://github.com/react-boilerplate/react-boilerplate)
+A basic lottery web app, loosely modeled on state-lottery sites, built as a demo
+target for **Assert.IQ / Quality Intelligence**. Work is tracked in the Jira
+project **GALotteryDemo** (key `GAL`).
 
-## Requirements
+> Demo only. Not affiliated with or endorsed by any state lottery. No real wagers.
 
-To run this project you'll need to have [NVM](https://github.com/nvm-sh/nvm) installed, which is a version manager for Node.
+## Stack
 
-To verify if you meet all the requirements please run `./go check`.
+| Layer   | Tech                                        |
+| ------- | ------------------------------------------- |
+| Client  | React 19, React Router, Vite                |
+| Server  | Express 5 (`/api/*`), serves the client     |
+| Tests   | Vitest, Testing Library, jsdom              |
+| Runtime | Node 24+ (see `.nvmrc`)                     |
 
-## Branching Strategy
+## Getting started
 
-This project works based on the git flow strategy. Please install and use git flow tools to have a more orderly handling of branches and tags.
+```bash
+npm install
+cp .env.example .env   # then fill in ATLASSIAN_EMAIL / ATLASSIAN_API_KEY
+npm run dev            # http://localhost:3000
+```
 
-## Development Environment
+`.env` is loaded natively by Node (`--env-file-if-exists`), so no `dotenv`
+package is needed. It is gitignored. Never commit it.
 
-To start a development environment, run ./go check to see if you have all necessary dependencies installed. If so, perform the initialization through ./go init and finally run ./go start to launch the dev server.
-It contains VisualStudio Code configuration specific for this project. This includes linting tools, please review Octobot's Playbook editor configuration for guidance.
+## Scripts
 
-## Testing
+| Command              | What it does                                              |
+| -------------------- | --------------------------------------------------------- |
+| `npm run dev`        | Express + Vite middleware (HMR) on one port               |
+| `npm test`           | Run the test suite once                                   |
+| `npm run test:watch` | Tests in watch mode                                       |
+| `npm run build`      | Production client build to `dist/`                        |
+| `npm start`          | Serve `dist/` + API in production mode (build first)      |
 
-- Run `./go test`.
+## Project layout
 
-Tests can also run with the following commands in `/app`:
+```
+index.html          Vite entry HTML
+src/                React client
+  components/       Shared layout and UI
+  pages/            Route-level pages
+  test/setup.js     Vitest / jest-dom setup
+server/
+  app.js            Express app + /api routes (testable on its own)
+  index.js          Starts the server (Vite in dev, dist/ in prod)
+```
 
-- `npm run test` will run tests until either all tests pass or the first one fails. Test execution will stop after the first failure. This is the command executed when running `./go test` in the project's root folder.
-- `npm run test-dev` will run all tests and will not stop when a test fails.
+## Environment and secrets
 
-## Storybook
+- Server-only secrets (e.g. `ATLASSIAN_*`) are read from `process.env` in
+  `server/` and must never be returned to the browser.
+- Only variables prefixed `VITE_` are exposed to client code by Vite. Do not
+  give secrets that prefix.
 
-The project uses storybook to make UI development easier. Once you run ./go start you should be able to see Storybook's Dashboard under <http://localhost:6006> . There you can preview and test your UI components.
+## Branching
+
+Git flow style: feature branches (`feature/...`) off `master`, merged by PR.
+Reference the Jira key (e.g. `GAL-12`) in branch names, commits and PRs.
