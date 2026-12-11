@@ -1,0 +1,8 @@
+{
+  "capture_date": "2026-05-01T00:00:00Z",
+  "escape_rate_per_quarter": 12,
+  "triage_hours_per_quarter": 200,
+  "cycle_time_days_pr_to_release": 18,
+  "notes": "TODO(tailor): ILLUSTRATIVE ONLY. These are the Assert.IQ pack's sample figures, not GALotteryDemo data. The repo is a demo with no production, escape or triage history. /measure-qi-impact output built on this baseline is a walkthrough, not evidence. Replace with a real client's pre-QI metrics before quoting ROI.",
+  "illustrative_only": true
+}
