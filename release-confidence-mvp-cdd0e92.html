@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Release Confidence — mvp-cdd0e92</title>
+<style>
+  :root{
+    --go:#107C10; --gomit:#CA5010; --hold:#D13438; --info:#0078D4;
+    --ink:#1b1b1f; --muted:#5c5c66; --line:#e3e3ea; --bg:#f4f6fb;
+    --card:#ffffff; --p1:#D13438; --p2:#CA5010; --shadow:0 2px 10px rgba(0,0,0,.06);
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:'Segoe UI',system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5;}
+  .wrap{max-width:1180px;margin:0 auto;padding:28px 22px 60px;}
+  /* HERO */
+  .hero{background:linear-gradient(135deg,#2b2d42 0%,#1f2233 100%);color:#fff;border-radius:16px;padding:30px 34px;box-shadow:var(--shadow);position:relative;overflow:hidden;}
+  .hero::after{content:"";position:absolute;right:-60px;top:-60px;width:240px;height:240px;background:radial-gradient(circle,rgba(202,80,16,.35),transparent 70%);}
+  .hero .eyebrow{font-size:13px;letter-spacing:.14em;text-transform:uppercase;opacity:.75;margin:0 0 6px;}
+  .hero h1{margin:0;font-size:34px;font-weight:700;}
+  .hero .sub{margin:6px 0 0;opacity:.85;font-size:15px;}
+  .verdict{display:inline-flex;align-items:center;gap:10px;margin-top:18px;background:var(--gomit);color:#fff;padding:11px 20px;border-radius:40px;font-weight:700;font-size:18px;box-shadow:0 4px 14px rgba(202,80,16,.45);}
+  .verdict .dot{width:12px;height:12px;border-radius:50%;background:#fff;animation:pulse 1.6s infinite;}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+  .verdict small{font-weight:500;opacity:.9;font-size:13px;}
+  .meta{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:18px;font-size:13px;opacity:.9;}
+  .meta b{opacity:.7;font-weight:600;}
+  /* SECTION */
+  h2{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:34px 0 14px;font-weight:700;}
+  .grid{display:grid;gap:16px;}
+  .cols-2{grid-template-columns:1fr 1fr;}
+  .cols-4{grid-template-columns:repeat(4,1fr);}
+  .card{background:var(--card);border-radius:14px;padding:18px 20px;box-shadow:var(--shadow);border:1px solid var(--line);}
+  /* HEADLINE CALLOUT */
+  .headline{border-left:6px solid var(--gomit);background:#fff8f1;}
+  .headline h3{margin:0 0 6px;color:var(--gomit);font-size:17px;}
+  .headline p{margin:0;font-size:14.5px;}
+  /* LAYER CARDS */
+  .layer{position:relative;}
+  .layer .name{font-size:13px;color:var(--muted);font-weight:600;margin:0 0 8px;}
+  .layer .score{font-size:20px;font-weight:700;margin:0 0 8px;display:flex;align-items:center;gap:8px;}
+  .layer .ev{font-size:12.5px;color:var(--muted);margin:0;}
+  .pill{font-size:11px;font-weight:700;padding:3px 10px;border-radius:30px;color:#fff;}
+  .s-high{background:var(--go)} .s-med{background:var(--gomit)} .s-low{background:var(--hold)} .s-na{background:#6b6b76}
+  .barwrap{height:6px;background:var(--line);border-radius:6px;margin:10px 0 0;overflow:hidden;}
+  .bar{height:100%;border-radius:6px;}
+  /* TABLE */
+  table{width:100%;border-collapse:collapse;font-size:13.5px;background:var(--card);border-radius:12px;overflow:hidden;box-shadow:var(--shadow);}
+  thead th{background:#2b2d42;color:#fff;text-align:left;padding:11px 14px;font-size:12px;letter-spacing:.04em;text-transform:uppercase;}
+  tbody td{padding:11px 14px;border-bottom:1px solid var(--line);vertical-align:top;}
+  tbody tr:nth-child(even){background:#fafbfe;}
+  tbody tr:last-child td{border-bottom:none;}
+  .tag{display:inline-block;font-size:11px;font-weight:700;padding:2px 9px;border-radius:6px;color:#fff;white-space:nowrap;}
+  .t-p1{background:var(--p1)} .t-p2{background:var(--p2)} .t-p3{background:#6b6b76}
+  .t-new{background:#8a8a94} .t-unassigned{background:#b5320e}
+  code{background:#eef0f6;padding:1px 6px;border-radius:5px;font-size:12px;color:#3a3a44;font-family:'SF Mono',Consolas,monospace;}
+  a.wi{text-decoration:none;}
+  a.wi code{cursor:pointer;color:var(--info);border-bottom:1px dotted var(--info);transition:background .15s;}
+  a.wi:hover code{background:#dceaf8;}
+  /* FLAGS / MITIGATION */
+  ul.flags{list-style:none;padding:0;margin:0;}
+  ul.flags li{padding:9px 0 9px 28px;position:relative;border-bottom:1px dashed var(--line);font-size:13.5px;}
+  ul.flags li:last-child{border-bottom:none;}
+  ul.flags li::before{content:"⚑";position:absolute;left:0;top:8px;color:var(--hold);}
+  .mit::before{content:"✓"!important;color:var(--go)!important;font-weight:700;}
+  .good{border-left:6px solid var(--go);background:#f3faf3;}
+  .good h3{color:var(--go);margin:0 0 6px;font-size:16px;}
+  .good p{margin:0;font-size:13.5px;}
+  /* WOULD-CHANGE */
+  .wc{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+  .wc .up{border-left:6px solid var(--go);background:#f3faf3;border-radius:10px;padding:14px 16px;font-size:13px;}
+  .wc .down{border-left:6px solid var(--hold);background:#fdf3f3;border-radius:10px;padding:14px 16px;font-size:13px;}
+  .wc b{display:block;margin-bottom:4px;}
+  .foot{margin-top:38px;text-align:center;color:var(--muted);font-size:12px;}
+  .badge{display:inline-block;background:#eef0f6;color:var(--muted);font-size:11px;padding:4px 11px;border-radius:20px;margin:2px;}
+  @media (max-width:820px){.cols-2,.cols-4,.wc{grid-template-columns:1fr;} .hero h1{font-size:26px;}}
+  @media print{body{background:#fff;} .card,table,.hero{box-shadow:none;} .verdict .dot{animation:none;}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- HERO -->
+  <div class="hero">
+    <p class="eyebrow">QI Release Confidence Report · Peach Grove Lottery Player Web App</p>
+    <h1>mvp-cdd0e92 &nbsp;<span style="opacity:.55;font-weight:400;font-size:22px;">(Slice 1 MVP + Assert.IQ pack · candidate commit cdd0e92)</span></h1>
+    <p class="sub">App shell · 18+ age gate · Home results &amp; jackpots · Results filters · Ticket checker · Game catalog · Games &amp; draws API · CI with QI signal</p>
+    <!-- Verdict: set background to var(--go|gomit|hold) on the .verdict element -->
+    <div class="verdict" style="background:var(--hold);box-shadow:0 4px 14px rgba(209,52,56,.45);"><span class="dot"></span>HOLD <small>· green build, but protection gaps on the ticket-check path and an unmet review gate</small></div>
+    <div class="meta">
+      <span><b>SCOPE</b> &nbsp;e5ef914..cdd0e92 · PR #1 (merged) + PR #2 (open) · 19 stories · 7 epics</span>
+      <span><b>DATE</b> &nbsp;2026-12-11 (Fri) · ~14:10 ET</span>
+      <span><b>SOURCES</b> &nbsp;GitHub Actions · qi-signal gh-48854701638-1 · gh PR metadata · Jira GAL (Atlassian MCP) · traceability headers · git diff</span>
+      <span><b>VERDICT ID</b> &nbsp;cdc12780-1424-44b5-8f81-65ae76be6fec</span>
+    </div>
+  </div>
+
+  <!-- HEADLINE -->
+  <h2>The one thing to say in the room</h2>
+  <div class="card headline">
+    <h3>⚠ The ticket checker — the screen that tells a player whether they won — ships with no API or end-to-end test, and no PR has had a human review.</h3>
+    <p>Everything that ran is green: 67/67 Playwright with 0 flaky and 0 retries, and 47/47 Vitest. The win/lose and prize-tier logic is unit-tested against the PRD tables. But <a class="wi" href="https://sparqholdings.atlassian.net/browse/GAL-30" target="_blank" rel="noopener"><code>GAL-30</code></a>, <a class="wi" href="https://sparqholdings.atlassian.net/browse/GAL-31" target="_blank" rel="noopener"><code>GAL-31</code></a>, <a class="wi" href="https://sparqholdings.atlassian.net/browse/GAL-32" target="_blank" rel="noopener"><code>GAL-32</code></a> and <a class="wi" href="https://sparqholdings.atlassian.net/browse/GAL-33" target="_blank" rel="noopener"><code>GAL-33</code></a> have no Playwright specs, the whole suite is under 48 hours old, and both PRs merged or sit with zero reviews. The lever is already ticketed: land <a class="wi" href="https://sparqholdings.atlassian.net/browse/GAL-52" target="_blank" rel="noopener"><code>GAL-52</code></a>, <a class="wi" href="https://sparqholdings.atlassian.net/browse/GAL-53" target="_blank" rel="noopener"><code>GAL-53</code></a> and <a class="wi" href="https://sparqholdings.atlassian.net/browse/GAL-54" target="_blank" rel="noopener"><code>GAL-54</code></a>, and get a second reviewer.</p>
+  </div>
+
+  <!-- LAYER SCORES -->
+  <h2>Four-Layer Signal Model</h2>
+  <div class="grid cols-4">
+    <div class="card layer">
+      <p class="name">CHANGE RISK</p>
+      <p class="score">Medium <span class="pill s-med">MEDIUM</span></p>
+      <p class="ev">The scope is large and new: 224 app/test/config files, a new Express API, domain modules, 9 pages and the age gate. Criticality is mixed: the age gate (BR-6) and prize/odds display are sensitive, but there is no purchase path, so GEO-Comply is not triggered. Fully reversible: no migrations, in-memory seeded data, nothing deployed. PR #2 adds no app code.</p>
+      <div class="barwrap"><div class="bar" style="width:55%;background:var(--gomit)"></div></div>
+    </div>
+    <div class="card layer">
+      <p class="name">PROTECTION</p>
+      <p class="score">Low <span class="pill s-low">LOW</span></p>
+      <p class="ev">Coverage can't be measured; no coverage tool is installed. Domain logic is unit-tested (47 Vitest). 4 of 13 delivered stories have no Playwright spec, including the ticket checker, which is the worst critical path. Both PRs have 0 reviews, so the review gate was bypassed.</p>
+      <div class="barwrap"><div class="bar" style="width:28%;background:var(--hold)"></div></div>
+    </div>
+    <div class="card layer">
+      <p class="name">SIGNAL TRUST</p>
+      <p class="score">Medium <span class="pill s-med">MEDIUM</span></p>
+      <p class="ev">Playwright: 67 passed, 0 failed, 0 flaky, 0 retries across desktop and mobile. 3 skips are intentional (mobile-only). No overrides. Downgraded from High because 100% of tests are under 48 hours old and only 5 CI runs exist.</p>
+      <div class="barwrap"><div class="bar" style="width:55%;background:var(--gomit)"></div></div>
+    </div>
+    <div class="card layer">
+      <p class="name">OUTCOME EVIDENCE</p>
+      <p class="score">Unable to assess <span class="pill s-na">N/A · ASSUMED MEDIUM</span></p>
+      <p class="ev">No production baseline: nothing is deployed and <code>outcome_sources: none</code>. No telemetry, no incidents, no oracle grades yet. 0 Bugs in Jira GAL.</p>
+      <div class="barwrap"><div class="bar" style="width:28%;background:var(--hold)"></div></div>
+    </div>
+  </div>
+
+  <!-- WORK-ITEM EVIDENCE LEDGER -->
+  <h2 style="margin-top:24px;">Work-Item Evidence Ledger</h2>
+  <table>
+    <thead><tr style="background:var(--info);color:#fff;">
+      <th style="padding:6px 10px;text-align:left;">Type</th>
+      <th style="padding:6px 10px;text-align:right;">In Scope</th>
+      <th style="padding:6px 10px;text-align:right;">Assessed</th>
+      <th style="padding:6px 10px;text-align:right;">Unverified</th>
+      <th style="padding:6px 10px;text-align:left;">Evidence Links / Notes</th>
+    </tr></thead>
+    <tbody>
+      <tr style="background:#ffffff;">
+        <td style="padding:6px 10px;border-bottom:1px solid #c7e0f4;">Epic</td>
+        <td style="padding:6px 10px;border-bottom:1px solid #c7e0f4;text-align:right;">7</td>
+        <td style="padding:6px 10px;border-bottom:1px solid #c7e0f4;text-align:right;">7</td>
+        <td style="padding:6px 10px;border-bottom:1px solid #c7e0f4;text-align:right;">7</td>
+        <td style="padding:6px 10px;border-bottom:1px solid #c7e0f4;"><a class="wi" href="https://sparqholdings.atlassian.net/browse/GAL-7" target="_blank" rel="noopener"><code>GAL-7</code></a> <a class="wi" href="https://sparqholdings.atlassian.net/browse/GAL-8" target="_blank" rel="noopener"><code>GAL-8</code></a> <a class="wi" href="https://sparqholdings.atlassian.net/browse/GAL-9" target="_blank" rel="noopener"><code>GAL-9</code></a> <a class="wi" href="https://sparqholdings.atlassian.net/browse/GAL-10" target="_blank" rel="noopener"><code>GAL-10</code></a> <a class="wi" href="https://sparqholdings.atlassian.net/browse/GAL-11" target="_blank" rel="noopener"><code>GAL-11</code></a> <a class="wi" href="https://sparqholdings.atlassian.net/browse/GAL-12" target="_blank" rel="noopener"><code>GAL-12</code></a> <a class="wi" href="https://sparqholdings.atlassian.net/browse/GAL-14" target="_blank" rel="noopener"><code>GAL-14</code></a> — all still <b>To Do</b>, with children in QA Ready / To Do, so completion is not inferred from parent status.</td>
+      </tr>
+      <tr style="background:#f5f9fc;">
+        <td style="padding:6px 10px;border-bottom:1px solid #c7e0f4;">Feature</td>
+        <td style="padding:6px 10px;border-bottom:1px solid #c7e0f4;text-align:right;">None in scope</td>
+        <td style="padding:6px 10px;border-bottom:1px solid #c7e0f4;text-align:right;">—</td>
+        <td style="padding:6px 10px;border-bottom:1px solid #c7e0f4;text-align:right;">—</td>
+        <td style="padding:6px 10px;border-bottom:1px solid #c7e0f4;">No Feature issue type in this Jira project.</td>
+      </tr>
+      <tr style="background:#ffffff;">
+        <td style="padding:6px 10px;border-bottom:1px solid #c7e0f4;">User Story</td>
+        <td style="padding:6px 10px;border-bottom:1px solid #c7e0f4;text-align:right;">19</td>
+        <td style="padding:6px 10px;border-bottom:1px solid #c7e0f4;text-align:right;">19</td>
+        <td style="padding:6px 10px;border-bottom:1px solid #c7e0f4;text-align:right;">14</td>
+        <td style="padding:6px 10px;border-bottom:1px solid #c7e0f4;">Closed (5): <a class="wi" href="https://sparqholdings.atlassian.net/browse/GAL-3" target="_blank" rel="noopener"><code>GAL-3</code></a> <a class="wi" href="https://sparqholdings.atlassian.net/browse/GAL-4" target="_blank" rel="noopener"><code>GAL-4</code></a> <a class="wi" href="https://sparqholdings.atlassian.net/browse/GAL-5" target="_blank" rel="noopener"><code>GAL-5</code></a> <a class="wi" href="https://sparqholdings.atlassian.net/browse/GAL-6" target="_blank" rel="noopener"><code>GAL-6</code></a> <a class="wi" href="https://sparqholdings.atlassian.net/browse/GAL-16" target="_blank" rel="noopener"><code>GAL-16</code></a>. QA Ready with specs, AC sign-off pending (9): <a class="wi" href="https://sparqholdings.atlassian.net/browse/GAL-17" target="_blank" rel="noopener"><code>GAL-17</code></a> <a class="wi" href="https://sparqholdings.atlassian.net/browse/GAL-19" target="_blank" rel="noopener"><code>GAL-19</code></a> <a class="wi" href="https://sparqholdings.atlassian.net/browse/GAL-22" target="_blank" rel="noopener"><code>GAL-22</code></a> <a class="wi" href="https://sparqholdings.atlassian.net/browse/GAL-25" target="_blank" rel="noopener"><code>GAL-25</code></a> <a class="wi" href="https://sparqholdings.atlassian.net/browse/GAL-26" target="_blank" rel="noopener"><code>GAL-26</code></a> <a class="wi" href="https://sparqholdings.atlassian.net/browse/GAL-27" target="_blank" rel="noopener"><code>GAL-27</code></a> <a class="wi" href="https://sparqholdings.atlassian.net/browse/GAL-28" target="_blank" rel="noopener"><code>GAL-28</code></a> <a class="wi" href="https://sparqholdings.atlassian.net/browse/GAL-29" target="_blank" rel="noopener"><code>GAL-29</code></a> <a class="wi" href="https://sparqholdings.atlassian.net/browse/GAL-36" target="_blank" rel="noopener"><code>GAL-36</code></a>. <b>QA Ready with no Playwright spec (4):</b> <a class="wi" href="https://sparqholdings.atlassian.net/browse/GAL-30" target="_blank" rel="noopener"><code>GAL-30</code></a> <a class="wi" href="https://sparqholdings.atlassian.net/browse/GAL-31" target="_blank" rel="noopener"><code>GAL-31</code></a> <a class="wi" href="https://sparqholdings.atlassian.net/browse/GAL-32" target="_blank" rel="noopener"><code>GAL-32</code></a> <a class="wi" href="https://sparqholdings.atlassian.net/browse/GAL-33" target="_blank" rel="noopener"><code>GAL-33</code></a>. In progress (PR #2): <a class="wi" href="https://sparqholdings.atlassian.net/browse/GAL-23" target="_blank" rel="noopener"><code>GAL-23</code></a>.</td>
+      </tr>
+      <tr style="background:#f5f9fc;">
+        <td style="padding:6px 10px;border-bottom:1px solid #c7e0f4;">Bug</td>
+        <td style="padding:6px 10px;border-bottom:1px solid #c7e0f4;text-align:right;">None in scope</td>
+        <td style="padding:6px 10px;border-bottom:1px solid #c7e0f4;text-align:right;">—</td>
+        <td style="padding:6px 10px;border-bottom:1px solid #c7e0f4;text-align:right;">—</td>
+        <td style="padding:6px 10px;border-bottom:1px solid #c7e0f4;">JQL <code>project = GAL AND issuetype = Bug</code> returned 0 issues.</td>
+      </tr>
+      <tr style="background:#ffffff;">
+        <td style="padding:6px 10px;border-bottom:1px solid #c7e0f4;">Task</td>
+        <td style="padding:6px 10px;border-bottom:1px solid #c7e0f4;text-align:right;">None in scope</td>
+        <td style="padding:6px 10px;border-bottom:1px solid #c7e0f4;text-align:right;">—</td>
+        <td style="padding:6px 10px;border-bottom:1px solid #c7e0f4;text-align:right;">—</td>
+        <td style="padding:6px 10px;border-bottom:1px solid #c7e0f4;">No Task issues in GAL.</td>
+      </tr>
+      <tr style="background:#f5f9fc;">
+        <td style="padding:6px 10px;border-bottom:1px solid #c7e0f4;">PR</td>
+        <td style="padding:6px 10px;border-bottom:1px solid #c7e0f4;text-align:right;">2</td>
+        <td style="padding:6px 10px;border-bottom:1px solid #c7e0f4;text-align:right;">2</td>
+        <td style="padding:6px 10px;border-bottom:1px solid #c7e0f4;text-align:right;">2</td>
+        <td style="padding:6px 10px;border-bottom:1px solid #c7e0f4;"><a class="wi" href="https://github.com/fromjariuswithsparq/GALotteryDemo/pull/1" target="_blank" rel="noopener"><code>PR #1</code></a> 368 files, +6,479 / −62,008, CI green, merged with <b>0 reviews</b>. <a class="wi" href="https://github.com/fromjariuswithsparq/GALotteryDemo/pull/2" target="_blank" rel="noopener"><code>PR #2</code></a> 150 files, +26,807 / −0, CI green (run <a class="wi" href="https://github.com/fromjariuswithsparq/GALotteryDemo/actions/runs/48854701638" target="_blank" rel="noopener"><code>48854701638</code></a>), <b>0 reviews</b>, open. The human-review gate is unmet on both.</td>
+      </tr>
+    </tbody>
+  </table>
+  <p style="font-size:11px;color:var(--muted);margin-top:8px;"><b>Completeness gate:</b> All in-scope types must have ≥1 row in "Assessed" or explicitly state "None in scope". Any "Unverified" count must have a dated mitigation owner.</p>
+
+  <!-- DEFECTS -->
+  <h2 style="margin-top:20px;">Feedback &amp; Bugs — release-relevant open defects</h2>
+  <table>
+    <thead><tr><th>ID</th><th>Pri</th><th>State</th><th>Surface</th><th>Note</th></tr></thead>
+    <tbody>
+      <tr><td>—</td><td><span class="tag t-p3">n/a</span></td><td><span class="tag t-new">None</span></td><td><b>All surfaces</b></td><td>None in scope. No Bug issues exist in Jira project GAL.</td></tr>
+    </tbody>
+  </table>
+  <p style="font-size:12px;color:var(--muted);margin-top:8px;">Bugs reviewed: <code>project = GAL AND issuetype = Bug</code> (all states). Zero filed bugs is not evidence of zero defects on a day-old product with no users.</p>
+
+  <!-- FLAGS + MITIGATING -->
+  <div class="grid cols-2" style="margin-top:18px;">
+    <div>
+      <h2 style="margin-top:0;">Red Flags</h2>
+      <div class="card">
+        <ul class="flags">
+          <li><b>Reviews bypassed</b>: <a class="wi" href="https://github.com/fromjariuswithsparq/GALotteryDemo/pull/1" target="_blank" rel="noopener"><code>PR #1</code></a> was self-merged with 0 reviews and <a class="wi" href="https://github.com/fromjariuswithsparq/GALotteryDemo/pull/2" target="_blank" rel="noopener"><code>PR #2</code></a> has none. Protection → <b>Low</b> band.</li>
+          <li><b>New tests are more than 30% of the suite</b>: all 117 automated tests were written on 2026-12-11. Trust downgraded High → <b>Medium</b>.</li>
+          <li><b>No production baseline</b>: new product, nothing deployed. Outcome → <b>Unable to assess</b> (assumed Medium).</li>
+          <li><b>Key personnel</b>: solo team; one person authors, reviews and operates. Mitigation: a second reviewer.</li>
+          <li><b>Deploy window</b>: Friday afternoon ET. Mitigation: no promotion before Monday.</li>
+          <li>No overridden CI checks. The 3 skips are conditional by design (<code>test.skip(!isMobile)</code> on the desktop project).</li>
+        </ul>
+      </div>
+    </div>
+    <div>
+      <h2 style="margin-top:0;">Mitigating Factor</h2>
+      <div class="card good">
+        <h3>✓ The core lottery rules are unit-tested, and the build is fully reversible</h3>
+        <p><code>server/domain/games.test.js</code> checks <code>evaluate</code> (win/lose, prize tiers, jackpot), <code>validatePicks</code> and the odds for all four games against the PRD tables. Dates and draws are deterministic (<code>DEMO_NOW</code> plus a seeded PRNG), so these results are stable. Nothing is persisted and nothing is deployed, so a rollback is a single revert.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- BLOCKERS (HOLD) -->
+  <h2>Blocking Items — what needs to happen before this ships</h2>
+  <table>
+    <thead><tr><th>#</th><th>Blocker</th><th>Resolution Criteria</th><th>Layer</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td><a class="wi" href="https://sparqholdings.atlassian.net/browse/GAL-30" target="_blank" rel="noopener"><code>GAL-30</code></a> ticket check API has no automated API tests</td><td>Merge <a class="wi" href="https://sparqholdings.atlassian.net/browse/GAL-52" target="_blank" rel="noopener"><code>GAL-52</code></a>: Playwright <code>request</code> specs for <code>POST /api/check</code> covering win, no-win and the 400 validation envelope for all four games, traceable to FR-9/FR-10, green in CI.</td><td>Protection</td></tr>
+      <tr><td>2</td><td><a class="wi" href="https://sparqholdings.atlassian.net/browse/GAL-31" target="_blank" rel="noopener"><code>GAL-31</code></a> ticket checker page has no end-to-end test or axe scan</td><td>Merge <a class="wi" href="https://sparqholdings.atlassian.net/browse/GAL-53" target="_blank" rel="noopener"><code>GAL-53</code></a>: <code>tests/e2e/check-ticket.spec.js</code> covering FR-7/8/9 for the Khiana and Walter personas on desktop and mobile, with zero serious or critical axe violations.</td><td>Protection</td></tr>
+      <tr><td>3</td><td><a class="wi" href="https://sparqholdings.atlassian.net/browse/GAL-32" target="_blank" rel="noopener"><code>GAL-32</code></a> / <a class="wi" href="https://sparqholdings.atlassian.net/browse/GAL-33" target="_blank" rel="noopener"><code>GAL-33</code></a> games pages have no end-to-end test or axe scan</td><td>Merge <a class="wi" href="https://sparqholdings.atlassian.net/browse/GAL-54" target="_blank" rel="noopener"><code>GAL-54</code></a>: specs that assert the odds and prize tables match the PRD (FR-5/FR-6), green in CI.</td><td>Protection</td></tr>
+      <tr><td>4</td><td>Human-review gate not met</td><td><a class="wi" href="https://github.com/fromjariuswithsparq/GALotteryDemo/pull/2" target="_blank" rel="noopener"><code>PR #2</code></a> approved by a reviewer other than the author, a retroactive review recorded on <a class="wi" href="https://github.com/fromjariuswithsparq/GALotteryDemo/pull/1" target="_blank" rel="noopener"><code>PR #1</code></a>, and a review of <code>AgeGate.jsx</code> under the age-gate governance gate.</td><td>Protection</td></tr>
+      <tr><td>5</td><td>13 delivered stories sit in QA Ready, not Done</td><td>Verify each story's acceptance criteria against its spec (or manually where an AC is routed to manual), then move the story to Done.</td><td>Protection</td></tr>
+    </tbody>
+  </table>
+
+  <!-- MITIGATIONS -->
+  <h2>Mitigations — to apply once blockers clear (GO-WITH-MITIGATION)</h2>
+  <table>
+    <thead><tr><th>#</th><th>Mitigation</th><th>Owner</th><th>By When</th><th>Addresses</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>Do not promote on a Friday; first promotion Mon 2026-12-14 or later</td><td>Jarius Hayes</td><td>2026-12-14</td><td>Deploy-window flag</td></tr>
+      <tr><td>2</td><td>Re-run CI at least 3 times on <code>master</code> with no retries (aging pass for the new suite)</td><td>Jarius Hayes</td><td>2026-12-15</td><td>Trust (new-test flag)</td></tr>
+      <tr><td>3</td><td>Add a second reviewer for release decisions, or record a solo-review risk acceptance</td><td>Jarius Hayes</td><td>2026-12-15</td><td>Key-personnel flag</td></tr>
+      <tr><td>4</td><td>Grade the new specs with <code>/grade-with-rubric</code> to give Outcome oracle evidence (20% weight at mid tier)</td><td>Jarius Hayes</td><td>2026-12-18</td><td>Outcome</td></tr>
+    </tbody>
+  </table>
+
+  <!-- WHAT WOULD CHANGE -->
+  <h2>What Would Change the Verdict</h2>
+  <div class="wc">
+    <div class="up"><b>↑ Upgrades verdict</b>Clearing blockers 1–4 lifts Protection from Low to Medium, which gives <b>GO-WITH-MITIGATION</b> (all layers Medium). Plain GO under the strict policy needs every layer High: ≥80% coverage on <code>server/</code> and the ticket checker, about 2 weeks of CI history with &lt;2% flake, and a deployed environment with an outcome source wired.</div>
+    <div class="down"><b>↓ Stays HOLD / worsens</b>Any failure or flake on the new ticket-check specs. A Jira Bug against prize tiers, odds or ticket results. Any purchase-path code merged before <a class="wi" href="https://sparqholdings.atlassian.net/browse/GAL-56" target="_blank" rel="noopener"><code>GAL-56</code></a> adds the GEO-Comply out-of-Georgia check, which triggers the governance refusal.</div>
+  </div>
+
+  <!-- RISK ACCEPTANCE -->
+  <h2>Explicit Risk Acceptance — capture named sign-off</h2>
+  <div class="card">
+    <p style="margin:0 0 10px;font-size:13.5px;">▢ &nbsp;No coverage % is measured until a coverage provider is approved (a new dev dependency needs explicit sign-off) — accepted by <b>__________</b> — rationale: __________</p>
+    <p style="margin:0 0 10px;font-size:13.5px;">▢ &nbsp;The Outcome layer can't be assessed while nothing is deployed — accepted by <b>__________</b> — rationale: __________</p>
+  </div>
+
+  <div class="foot">
+    <div>
+      <span class="badge">Quality = Velocity × Customer Satisfaction × System Resilience</span>
+      <span class="badge">Maturity tier: mid</span>
+      <span class="badge">Partial-signal mode: coverage %, Outcome and oracle not assessable</span>
+      <span class="badge">Verdict ID: cdc12780-1424-44b5-8f81-65ae76be6fec</span>
+    </div>
+    <p style="margin-top:10px;">Generated by Assert.IQ · Release Confidence · <a class="wi" href="https://sparqholdings.atlassian.net/browse/GAL-23" target="_blank" rel="noopener"><code>GAL-23</code></a> AC-5 · AI-assisted draft — human review gate applies before any release decision.</p>
+  </div>
+
+</div>
+</body>
+</html>
