@@ -1,12 +1,17 @@
+/* Peach Grove Lottery: original, fictional brand (GAL-17). Colours meet WCAG 2.2 AA contrast. */
 :root {
-  --color-primary: #0b3d91;
-  --color-accent: #f2a900;
-  --color-bg: #f7f8fa;
-  --color-text: #1c1f24;
-  --color-muted: #5b6370;
+  --peach: #f4845f;
+  --peach-dark: #b3412a;
+  --leaf: #2f6b3a;
+  --leaf-dark: #1f4a27;
+  --cream: #fff8f1;
+  --ink: #1f1a17;
+  --muted: #5c524b;
+  --line: #ead9cb;
   font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-  color: var(--color-text);
-  background: var(--color-bg);
+  color: var(--ink);
+  background: var(--cream);
+  line-height: 1.5;
 }
 
 *,
@@ -19,19 +24,57 @@ body {
   margin: 0;
 }
 
+a {
+  color: var(--leaf-dark);
+}
+
+:focus-visible {
+  outline: 3px solid var(--peach-dark);
+  outline-offset: 2px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: absolute;
+  left: 0.5rem;
+  top: -3rem;
+  z-index: 10;
+  padding: 0.5rem 1rem;
+  background: #fff;
+  color: var(--ink);
+  border-radius: 4px;
+}
+
+.skip-link:focus {
+  top: 0.5rem;
+}
+
 .layout {
   display: flex;
   flex-direction: column;
   min-height: 100vh;
 }
 
+/* Header */
 .site-header {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 1rem;
+  gap: 0.75rem 1.5rem;
   padding: 0.75rem 1.5rem;
-  background: var(--color-primary);
+  background: var(--leaf-dark);
 }
 
 .site-header a {
@@ -39,37 +82,332 @@ body {
   text-decoration: none;
 }
 
-.site-header .brand {
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-weight: 800;
   font-size: 1.25rem;
-  font-weight: 700;
+}
+
+.brand-mark {
+  width: 1.8rem;
+  height: 1.8rem;
+  border-radius: 50% 50% 50% 50% / 55% 55% 45% 45%;
+  background: radial-gradient(circle at 35% 35%, #ffd0b0, var(--peach) 60%, var(--peach-dark));
+  box-shadow: 0.55rem -0.55rem 0 -0.45rem #7fc28a;
+}
+
+.brand-sub {
+  font-weight: 400;
 }
 
 .site-header nav {
   display: flex;
-  gap: 1rem;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.site-header nav a {
+  padding: 0.25rem 0;
+  border-bottom: 3px solid transparent;
 }
 
 .site-header nav a.active {
-  border-bottom: 2px solid var(--color-accent);
+  border-bottom-color: var(--peach);
 }
 
+.badge {
+  display: inline-block;
+  min-width: 1.4rem;
+  padding: 0 0.35rem;
+  border-radius: 999px;
+  background: var(--peach);
+  color: var(--ink);
+  font-size: 0.8rem;
+  text-align: center;
+}
+
+.menu-toggle {
+  display: none;
+  padding: 0.4rem 0.8rem;
+  border: 1px solid #fff;
+  border-radius: 6px;
+  background: transparent;
+  color: #fff;
+  font: inherit;
+}
+
+@media (max-width: 760px) {
+  .menu-toggle {
+    display: inline-block;
+  }
+
+  .site-header nav {
+    display: none;
+    flex-basis: 100%;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+
+  .site-header nav.open {
+    display: flex;
+  }
+}
+
+/* Main */
 .site-main {
   flex: 1;
   width: 100%;
   max-width: 1100px;
   margin: 0 auto;
-  padding: 2rem 1.5rem;
+  padding: 1.5rem;
 }
 
-.hero h1 {
+.site-main:focus {
+  outline: none;
+}
+
+h1,
+h2 {
+  color: var(--leaf-dark);
+}
+
+.status {
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  background: #fff;
+  border: 1px solid var(--line);
+}
+
+.status-error {
+  border-color: var(--peach-dark);
+  color: var(--peach-dark);
+}
+
+.btn {
+  padding: 0.6rem 1.1rem;
+  border: 2px solid var(--leaf-dark);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--leaf-dark);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-primary {
+  background: var(--leaf-dark);
+  color: #fff;
+}
+
+/* Jackpot hero */
+.jackpot-hero {
+  margin-bottom: 2rem;
+  padding: 1.5rem;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #ffe3d1, #ffd2b8);
+}
+
+.jackpot-hero h2 {
   margin-top: 0;
-  color: var(--color-primary);
 }
 
+.jackpot-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1rem;
+}
+
+.jackpot {
+  padding: 1rem 1.25rem;
+  border-radius: 12px;
+  background: #fff;
+}
+
+.jackpot p {
+  margin: 0;
+}
+
+.jackpot-game {
+  font-weight: 700;
+}
+
+.jackpot-amount {
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--peach-dark);
+}
+
+.jackpot-next {
+  color: var(--muted);
+}
+
+/* Game cards */
+.game-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1rem;
+  padding: 0;
+  list-style: none;
+}
+
+.game-card {
+  padding: 1rem 1.25rem;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #fff;
+}
+
+.game-card h3 {
+  margin: 0 0 0.25rem;
+}
+
+.draw-meta,
+.next-draw {
+  margin: 0.25rem 0;
+  color: var(--muted);
+}
+
+.card-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  margin-top: 0.5rem;
+}
+
+/* Balls */
+.ball-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.ball {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.2rem;
+  height: 2.2rem;
+  border-radius: 50%;
+  background: #fff;
+  border: 2px solid var(--leaf);
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.ball-bonus {
+  background: var(--peach);
+  border-color: var(--peach-dark);
+}
+
+/* Results */
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.field label {
+  font-weight: 600;
+}
+
+.field select,
+.field input {
+  min-width: 12rem;
+  padding: 0.5rem;
+  border: 1px solid var(--muted);
+  border-radius: 6px;
+  font: inherit;
+}
+
+.results-scope {
+  color: var(--muted);
+}
+
+.results-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+}
+
+.results-table th,
+.results-table td {
+  padding: 0.6rem;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: middle;
+}
+
+@media (max-width: 760px) {
+  .results-table thead {
+    position: absolute;
+    left: -9999px;
+  }
+
+  .results-table tr {
+    display: block;
+    padding: 0.5rem 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .results-table td {
+    display: block;
+    padding: 0.15rem 0.6rem;
+    border: 0;
+  }
+}
+
+/* Age gate */
+.age-gate {
+  max-width: 28rem;
+  padding: 1.5rem;
+  border: 0;
+  border-radius: 16px;
+}
+
+.age-gate::backdrop {
+  background: rgb(31 26 23 / 75%);
+}
+
+.age-gate h2 {
+  margin-top: 0;
+}
+
+.age-gate-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.age-blocked {
+  max-width: 40rem;
+  margin: 3rem auto;
+  padding: 1.5rem;
+}
+
+/* Footer */
 .site-footer {
   padding: 1rem 1.5rem;
-  font-size: 0.85rem;
-  color: var(--color-muted);
-  border-top: 1px solid #dde1e7;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.9rem;
   text-align: center;
+}
+
+.site-footer p {
+  margin: 0.25rem 0;
+}
+
+.disclaimer {
+  font-size: 0.85rem;
 }

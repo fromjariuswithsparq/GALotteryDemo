@@ -8,5 +8,7 @@ export default defineConfig({
   test: {
     environment: 'jsdom',
     setupFiles: ['./src/test/setup.js'],
+    // Vitest is for pure-logic units only (AD-8); Playwright owns tests/**.
+    include: ['src/**/*.test.{js,jsx}', 'server/**/*.test.js'],
   },
 });
