@@ -1,6 +1,7 @@
 # Don't check auto-generated stuff into git
 coverage
 build
+dist
 node_modules
 stats.json
 
@@ -8,3 +9,15 @@ stats.json
 .DS_Store
 npm-debug.log
 .idea
+
+# Local environment / secrets
+.env
+.env.*
+!.env.example
+
+# Playwright
+/test-results
+/reports
+/playwright-report
+/blob-report
+/playwright/.cache
