@@ -13,7 +13,8 @@ export default defineConfig({
   reporter: [
     ['list'],
     ['html', { open: 'never' }],
-    ['junit', { outputFile: 'test-results/junit.xml' }],
+    ['junit', { outputFile: 'reports/junit.xml' }],
+    ['json', { outputFile: 'reports/playwright.json' }], // read by scripts/ci/emit-qi-signal.mjs
   ],
   use: {
     baseURL: `http://localhost:${PORT}`,
