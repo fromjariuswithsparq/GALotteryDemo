@@ -1,0 +1,72 @@
+# =============================================================================
+# Assert.IQ — Team profile (GALotteryDemo)
+# =============================================================================
+# Read by /estimate-story for Output B (team fit) only. It never changes the
+# point range (Output A): points stay a team-relative size.
+#
+# ROLE SLOTS ONLY — NO NAMES. Do not add names, emails, user IDs, or a
+# name-to-slot mapping. See .assert-iq/governance.md § 5 (Team profile).
+#
+# Composition declared by the QI sponsor on 2026-12-11 (GAL-23 setup):
+#   - 10 manual QA: 2 leads (recorded at level senior), 8 mid-level analysts
+#   - 3 automation engineers: 2 senior, 1 junior
+#   - development is contracted to an external vendor (team size and levels
+#     unknown), so it is modelled as an external dependency, not as slots
+#
+# Blank values (null / {}) were not supplied. /estimate-story reports them as
+# UNGRADED and never fills them in. Fill them in during refinement or a retro.
+# =============================================================================
+
+schema_version: "1.0"
+
+purpose_notice: >-
+  Planning aid for refinement. Not for evaluating, ranking, or comparing
+  individuals.
+
+team:
+  name: "GALotteryDemo QE team"
+  cadence_days: 7                     # GAL Sprint 1 runs 2026-12-11 to 2026-12-18
+  last_reviewed: "2026-12-11"
+
+level_scale: [junior, mid, senior]
+
+# TODO(team): these are template defaults, not team-declared. They are unused
+# until the team has closed, pointed stories (history), because the elapsed-time
+# base band comes from history. Confirm or replace before relying on Output B
+# elapsed-time bands.
+level_time_ratios:
+  junior: 1.5
+  mid: 1.0
+  senior: 0.8
+
+# role: qa for all in-house seats. specialty distinguishes manual from automation.
+# capacity_pct: null = not declared (capacity check UNGRADED).
+# familiarity: {} = not declared (bus-factor / ramp-up flags UNGRADED, not "none").
+roles:
+  # Manual QA leads
+  - { slot: QA_LEAD_1, role: qa, specialty: manual, level: senior, capacity_pct: null, can_review: true,  familiarity: {} }
+  - { slot: QA_LEAD_2, role: qa, specialty: manual, level: senior, capacity_pct: null, can_review: true,  familiarity: {} }
+  # Manual QA analysts
+  - { slot: QA_MID_1,  role: qa, specialty: manual, level: mid,    capacity_pct: null, can_review: false, familiarity: {} }
+  - { slot: QA_MID_2,  role: qa, specialty: manual, level: mid,    capacity_pct: null, can_review: false, familiarity: {} }
+  - { slot: QA_MID_3,  role: qa, specialty: manual, level: mid,    capacity_pct: null, can_review: false, familiarity: {} }
+  - { slot: QA_MID_4,  role: qa, specialty: manual, level: mid,    capacity_pct: null, can_review: false, familiarity: {} }
+  - { slot: QA_MID_5,  role: qa, specialty: manual, level: mid,    capacity_pct: null, can_review: false, familiarity: {} }
+  - { slot: QA_MID_6,  role: qa, specialty: manual, level: mid,    capacity_pct: null, can_review: false, familiarity: {} }
+  - { slot: QA_MID_7,  role: qa, specialty: manual, level: mid,    capacity_pct: null, can_review: false, familiarity: {} }
+  - { slot: QA_MID_8,  role: qa, specialty: manual, level: mid,    capacity_pct: null, can_review: false, familiarity: {} }
+  # Automation engineers
+  - { slot: AUTO_SENIOR_1, role: qa, specialty: automation, level: senior, capacity_pct: null, can_review: true,  familiarity: {} }
+  - { slot: AUTO_SENIOR_2, role: qa, specialty: automation, level: senior, capacity_pct: null, can_review: true,  familiarity: {} }
+  - { slot: AUTO_JUNIOR_1, role: qa, specialty: automation, level: junior, capacity_pct: null, can_review: false, familiarity: {} }
+
+pairing_rules:
+  junior_pairs_on_hotspot_tiers: [CRITICAL]
+  pair_when_no_deep_familiarity: true
+
+external_dependencies:
+  - team: "Contracted development vendor"
+    covers_roles: [dev]
+    typical_wait_days: null           # not declared; fill in from the vendor SLA or observed turnaround
+
+environments: []                      # none declared; local and CI only today
