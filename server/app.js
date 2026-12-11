@@ -1,7 +1,7 @@
 import express from 'express';
-import { GAMES, getGame, withOdds } from './domain/games.js';
+import { GAMES, evaluate, getGame, validatePicks, withOdds } from './domain/games.js';
 import { addDays, etDate, isIsoDate, now } from './domain/clock.js';
-import { drawsBetween, latestDraws, nextDraw } from './domain/draws.js';
+import { drawsBetween, latestDraws, nextDraw, slotsOn } from './domain/draws.js';
 
 const MAX_RANGE_DAYS = 31;
 
@@ -84,6 +84,45 @@ export function createApiRouter() {
       .flatMap((g) => drawsBetween(g, from, to, at))
       .sort((a, b) => b.drawTime.localeCompare(a.drawTime));
     return res.json({ asOf, from, to, draws });
+  });
+
+  // Traceability: GAL-30 (ticket check API) · FR-9, FR-10 · BR-3 · AD-4.
+  // The server checks the ticket against the seeded draw so results can't be faked in the browser.
+  router.post('/check', (req, res) => {
+    const at = now();
+    const { game: slug, date, drawName = null, numbers, bonus } = req.body ?? {};
+    const details = [];
+    const game = getGame(String(slug ?? ''));
+    if (!game) details.push({ field: 'game', message: 'Choose a game.' });
+    if (!isIsoDate(date)) details.push({ field: 'date', message: 'Enter a draw date.' });
+    if (game?.type === 'digits' && !['Midday', 'Evening'].includes(drawName)) {
+      details.push({ field: 'drawName', message: 'Choose Midday or Evening.' });
+    }
+    if (game) {
+      const picks = { numbers, bonus: game.bonus ? bonus : undefined };
+      for (const message of validatePicks(game, picks).errors) {
+        details.push({ field: message.startsWith('Peach Ball') ? 'bonus' : 'numbers', message });
+      }
+    }
+    if (details.length) return res.status(400).json({ error: 'Please fix the ticket details.', details });
+
+    if (date > etDate(at)) return res.status(409).json({ error: 'Results not available yet. That draw is in the future.' });
+    const slots = slotsOn(game, date);
+    const slot = slots.find((s) => s.drawName === (game.type === 'digits' ? drawName : null));
+    if (!slot) return res.status(404).json({ error: `No ${game.name} draw on that date.` });
+    if (slot.instant > at) return res.status(409).json({ error: 'Results not available yet. That draw has not happened.' });
+
+    const draw = drawsBetween(game, date, date, at).find((d) => d.drawName === slot.drawName);
+    const result = evaluate(game, { numbers, bonus }, draw);
+    const tier = game.tiers.find((t) => t.id === result.tier);
+    return res.json({
+      draw,
+      matches: result.matched,
+      bonusMatched: result.bonusMatched,
+      tier: result.tier,
+      tierLabel: tier?.label ?? null,
+      prize: result.prize,
+    });
   });
 
   // Unknown /api paths return JSON 404 instead of falling through to the SPA.

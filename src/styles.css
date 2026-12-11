@@ -411,3 +411,243 @@ h2 {
 .disclaimer {
   font-size: 0.85rem;
 }
+
+/* Ticket checker (GAL-31) */
+.checker {
+  display: grid;
+  gap: 1rem;
+  max-width: 40rem;
+  padding: 1.25rem;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #fff;
+}
+
+.checker fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.checker legend {
+  margin-bottom: 0.4rem;
+  font-weight: 600;
+}
+
+.hint {
+  font-weight: 400;
+  color: var(--muted);
+}
+
+.radio-row {
+  display: flex;
+  gap: 1.5rem;
+}
+
+.number-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  align-items: flex-start;
+}
+
+.number-cell {
+  display: flex;
+  flex-direction: column;
+  max-width: 6.5rem;
+}
+
+.field .number-input,
+.number-input {
+  min-width: 0;
+  padding: 0;
+  width: 3.4rem;
+  height: 3.4rem;
+  border: 2px solid var(--leaf);
+  border-radius: 50%;
+  font: inherit;
+  font-size: 1.2rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+.number-input-bonus {
+  background: #ffe3d1;
+  border-color: var(--peach-dark);
+}
+
+.bonus-label {
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.number-input[aria-invalid='true'],
+.field input[aria-invalid='true'] {
+  border-color: var(--peach-dark);
+  border-width: 3px;
+}
+
+.field-error {
+  margin: 0.25rem 0 0;
+  color: var(--peach-dark);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.field-error::before {
+  content: '⚠ ';
+}
+
+.checker-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.check-result {
+  max-width: 40rem;
+  margin-top: 1.5rem;
+}
+
+.result-card {
+  padding: 1.25rem;
+  border: 2px solid var(--line);
+  border-radius: 12px;
+  background: #fff;
+}
+
+.result-card.is-winner {
+  border-color: var(--leaf);
+  background: #eef7ef;
+}
+
+.result-card h2 {
+  margin-top: 0;
+}
+
+.result-balls {
+  margin: 0.5rem 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ball {
+  position: relative;
+}
+
+.ball-match {
+  background: var(--leaf-dark);
+  border-color: var(--leaf-dark);
+  color: #fff;
+}
+
+.ball-bonus.ball-match {
+  background: var(--peach-dark);
+}
+
+.match-mark {
+  position: absolute;
+  top: -0.45rem;
+  right: -0.45rem;
+  width: 1.1rem;
+  height: 1.1rem;
+  border-radius: 50%;
+  background: var(--peach);
+  color: var(--ink);
+  font-size: 0.7rem;
+  line-height: 1.1rem;
+  text-align: center;
+}
+
+/* Catalog and game detail (GAL-32, GAL-33) */
+.catalog .game-card h2 {
+  margin: 0 0 0.5rem;
+  font-size: 1.3rem;
+}
+
+.facts {
+  margin: 0 0 1rem;
+}
+
+.facts div {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.35rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.facts dt {
+  font-weight: 600;
+}
+
+.facts dd {
+  margin: 0;
+  text-align: right;
+}
+
+.facts-prize,
+.jackpot-inline {
+  color: var(--peach-dark);
+  font-weight: 800;
+}
+
+.catalog .btn {
+  display: inline-block;
+  text-decoration: none;
+}
+
+.breadcrumb {
+  margin: 0;
+}
+
+.detail-summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 2rem;
+  padding: 1rem 1.25rem;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #ffe3d1, #ffd2b8);
+}
+
+.detail-summary p {
+  margin: 0;
+}
+
+.section-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
+  margin: 1.25rem 0;
+}
+
+.game-detail section {
+  margin-bottom: 2rem;
+  scroll-margin-top: 1rem;
+}
+
+.odds-table {
+  width: 100%;
+  max-width: 36rem;
+  border-collapse: collapse;
+  background: #fff;
+}
+
+.odds-table th,
+.odds-table td {
+  padding: 0.5rem 0.75rem;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+}
+
+.odds-table td:last-child,
+.odds-table thead th:last-child {
+  text-align: right;
+}
+
+.recent-list {
+  display: grid;
+  gap: 0.75rem;
+  padding: 0;
+  list-style: none;
+}

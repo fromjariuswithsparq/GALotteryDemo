@@ -38,3 +38,24 @@ export function drawLabel(draw) {
   if (draw.bonus !== null && draw.bonus !== undefined) label += `, Peach Ball ${draw.bonus}`;
   return label;
 }
+
+const DAY_NAMES = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+
+function clock(hhmm) {
+  const [h, m] = hhmm.split(':').map(Number);
+  return `${((h + 11) % 12) + 1}:${String(m).padStart(2, '0')} ${h < 12 ? 'AM' : 'PM'}`;
+}
+
+/** e.g. "Daily at 12:29 PM (Midday) and 6:59 PM (Evening) ET" — GAL-32, GAL-33. */
+export function scheduleText(schedule) {
+  const days =
+    schedule.days.length === 7 ? 'Daily' : schedule.days.map((d) => DAY_NAMES[d]).join(' and ');
+  const times = schedule.slots
+    .map((s) => (s.drawName ? `${clock(s.time)} (${s.drawName})` : clock(s.time)))
+    .join(' and ');
+  return `${days} at ${times} ET`;
+}
+
+export function prizeText(prize) {
+  return prize === 'JACKPOT' ? 'Jackpot' : formatMoney(prize);
+}
